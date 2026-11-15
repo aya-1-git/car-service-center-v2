@@ -4,7 +4,10 @@ using namespace std;
 void UI::waitForKey()
 {
     cout << "PRESS ANY KEY TO MOVE TO NEXT STEP !" << endl;
-    cin.get();
+    char ch = cin.get();               // reads ONE character
+    if (ch != '\n')
+        cin.ignore(10000, '\n');       // if you typed a letter, also throw away the Enter that came with it
+    // (otherwise that Enter is read by the NEXT step and it skips one step)
 }
 
 void UI::printScreen(int t,
