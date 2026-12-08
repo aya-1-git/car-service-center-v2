@@ -1,0 +1,96 @@
+FT      CID      PT      VT      TW      TS      State   Type
+129     C77      33      38      80      11      F       N
+126     C76      44      38      77      11      F       N
+123     C47      45      40      77      6       F       N
+123     C69      55      46      69      8       F       N
+117     C79      45      38      77      2       F       N
+115     C63      25      33      73      9       F       N
+115     C80      38      38      72      5       F       N
+112     C64      24      33      73      6       F       N
+110     C73      37      37      68      5       F       N
+105     C70      36      36      60      9       F       N
+104     C72      37      37      64      3       F       N
+104     C36      37      20      82      2       F       N
+102     C71      37      37      63      2       F       N
+100     C46      36      23      73      4       F       N
+98      C57      32      30      62      6       F       N
+98      C58      22      30      64      4       F       N
+97      C60      31      31      57      9       F       N
+94      C18      31      13      77      4       F       N
+93      C25      31      16      74      3       F       N
+92      C59      30      30      53      9       F       N
+89      C43      30      22      63      4       F       N
+89      C56      29      29      52      8       F       N
+86      C35      27      20      62      4       F       N
+85      C31      27      19      62      4       F       N
+84      C51      26      27      56      1       F       N
+83      C50      26      26      48      9       F       N
+82      C55      28      28      51      3       F       N
+81      C48      16      24      49      8       F       N
+80      C39      23      21      52      7       F       N
+80      C22      26      15      60      5       F       N
+80      C41      21      21      46      13      F       N
+73      C8       20      7       59      7       F       N
+73      C26      15      16      47      10      F       N
+72      C40      21      21      46      5       F       N
+70      C37      21      21      45      4       F       N
+69      C49      25      25      44      0       C       N
+68      C29      16      18      43      7       F       N
+68      C28      17      17      43      8       F       N
+67      C23      16      16      39      12      F       N
+65      C30      19      19      41      5       F       N
+63      C21      15      15      39      9       F       N
+63      C33      19      19      40      4       F       N
+60      C20      14      14      37      9       F       N
+60      C24      16      16      38      6       F       N
+57      C27      17      17      36      4       F       N
+56      C15      16      12      41      3       F       N
+55      C11      1       9       40      6       F       N
+54      C16      14      13      39      2       F       N
+53      C14      12      12      35      6       F       N
+50      C78      36      38      4       8       F       V
+48      C61      28      32      5       11      F       V
+47      C66      28      34      8       5       F       V
+46      C74      38      38      2       6       F       V
+45      C67      51      35      2       8       F       V
+45      C54      23      28      5       12      F       V
+41      C68      35      35      3       3       F       V
+39      C53      28      28      5       6       F       V
+39      C75      28      38      1       0       C       N
+37      C65      32      33      4       0       C       N
+36      C62      33      33      2       1       F       V
+35      C10      18      9       14      12      F       N
+35      C52      47      27      5       3       F       V
+32      C42      22      22      9       1       F       V
+32      C45      23      23      4       5       F       V
+32      C34      38      19      7       6       F       V
+31      C44      23      23      7       1       F       V
+28      C32      19      19      7       2       F       V
+26      C17      13      13      3       10      F       V
+26      C13      11      11      11      4       F       N
+23      C19      9       14      3       6       F       V
+23      C38      13      21      2       0       C       N
+19      C7       16      7       11      1       F       N
+19      C12      15      10      3       6       F       N
+17      C6       10      6       8       3       F       N
+14      C9       8       8       1       5       F       V
+13      C3       2       3       6       4       F       V
+13      C5       10      5       3       5       F       N
+12      C1       2       2       2       8       F       N
+12      C2       2       2       3       7       F       V
+11      C4       1       4       7       0       C       N
+
+--------------------------  Statistics  --------------------------
+Total Simulation Time = 129 | Total Cars = 80
+Avg Waiting Time (TW) = 36.3 timesteps | Avg Service Time (TS) = 5.5 timesteps
+Average Wait-to-Service Ratio: 660.2% (Avg wait/Avg Service)
+Bay Utilization: MB = 74.8%, WB = 24.8%, EB = 46.1%, DB = 88.0%
+Cancellation Rate = 6.2% | Rescheduling Rate = 2.5%
+Flexible Sequence (FS) Average WT: 38.5 timesteps
+Strict Sequence (SS) Average WT: 37.5 timesteps
+=> -2.6% latency reduction via FS
+
+----------------------  Bonus Statistics  ----------------------
+VIP cars: 20 | Avg TW (VIP) = 4.5 timesteps | Avg TW (normal cars) = 46.9 timesteps
+COMBO cars: 0 (finished 0) | Avg TW (combo) = 0.0 timesteps | Avg combo service = 0.0 timesteps
+REMOTE cars: 0 | Avg wait for a rescue bay = 0.0 timesteps | Avg rescue trip = 0.0 timesteps | Rescue Bay Utilization (RB) = 0.0%
