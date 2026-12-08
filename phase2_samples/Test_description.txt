@@ -1,0 +1,125 @@
+Test_description.txt  -  Phase 2 sample input files
+======================================================================
+
+Input file format:  line 1: N_DU N_MU N_EU N_WU | line 2: WB_Cap | line 3: Pcancel Presc | line 4: M | then M lines: VT CID PT DD (sorted by VT)
+Services of every car (1 to 3 services, random type and duration 1 to 5, SS or FS) are generated randomly by the diagnosis unit, so the output files change slightly from run to run.
+The numbers quoted below are the ones in the provided output files.
+
+File 1:  input1.txt  ->  output1.txt
+  Size            : 50 cars
+  Bays            : 2 DU, 2 MU, 2 EU, 2 WU, wash capacity 2
+  Probabilities   : Pcancel 5, Presc 10
+  Scenario        : Small basic scenario: a mix of early (40%), late (25%) and on-time cars, light cancel / reschedule probabilities.
+  Tests           : Basic flow IDLE -> ERLY/LATE/REDY -> DIAG -> WAIT -> SERV -> FNSH; early cars released at their PT; late cars waiting for on-time cars; SS and FS cars.
+  Result          : 47 finished, 3 cancelled
+                    Total Simulation Time = 84 | Total Cars = 50
+                    Bay Utilization: MB = 78.6%, WB = 14.9%, EB = 60.1%, DB = 86.3%
+                    Cancellation Rate = 6.0% | Rescheduling Rate = 4.0%
+
+File 2:  input2.txt  ->  output2.txt
+  Size            : 100 cars
+  Bays            : 2 DU, 3 MU, 3 EU, 2 WU, wash capacity 3
+  Probabilities   : Pcancel 10, Presc 10
+  Scenario        : Balanced scenario: about one third early, one third on time, one third late.
+  Tests           : All lists used at the same time, multi-service cars, wash bays serving several cars at once (capacity 3), FS vs SS comparison.
+  Result          : 88 finished, 12 cancelled
+                    Total Simulation Time = 151 | Total Cars = 100
+                    Bay Utilization: MB = 45.0%, WB = 20.5%, EB = 34.4%, DB = 92.1%
+                    Cancellation Rate = 12.0% | Rescheduling Rate = 5.0%
+
+File 3:  input3.txt  ->  output3.txt
+  Size            : 150 cars
+  Bays            : 2 DU, 2 MU, 2 EU, 1 WU, wash capacity 2
+  Probabilities   : Pcancel 40, Presc 5
+  Scenario        : CANCELLATION scenario: 60% of the cars arrive late and Pcancel is 40%, with few bays so the LATE and WAIT lists stay full.
+  Tests           : Cancellation of a RANDOM late car (not just the first), cancellation after diagnosis, cancelled cars (state C) with TS = 0 or partial TS, finish time = cancel time, high cancellation rate in the statistics.
+  Result          : 60 finished, 90 cancelled
+                    Total Simulation Time = 172 | Total Cars = 150
+                    Bay Utilization: MB = 44.5%, WB = 38.1%, EB = 27.0%, DB = 79.7%
+                    Cancellation Rate = 60.0% | Rescheduling Rate = 1.3%
+
+File 4:  input4.txt  ->  output4.txt
+  Size            : 200 cars
+  Bays            : 2 DU, 3 MU, 3 EU, 2 WU, wash capacity 3
+  Probabilities   : Pcancel 5, Presc 40
+  Scenario        : RESCHEDULING scenario: 60% of the cars arrive 5 to 25 timesteps before their appointment and Presc is 40%.
+  Tests           : Early appointment rescheduling (random early car gets a later PT and VT and goes back to IDLE), early cars waiting in ERLY ordered by PT, early boost when REDY is empty, high rescheduling rate.
+  Result          : 184 finished, 16 cancelled
+                    Total Simulation Time = 306 | Total Cars = 200
+                    Bay Utilization: MB = 44.7%, WB = 19.8%, EB = 41.8%, DB = 95.8%
+                    Cancellation Rate = 8.0% | Rescheduling Rate = 28.0%
+
+File 5:  input5.txt  ->  output5.txt
+  Size            : 250 cars
+  Bays            : 2 DU, 2 MU, 2 EU, 2 WU, wash capacity 3
+  Probabilities   : Pcancel 10, Presc 15
+  Scenario        : HEAVY LOAD scenario: dense arrivals (almost one car per timestep) and few bays.
+  Tests           : Long REDY and WAIT lists, bays almost always busy (high utilization), long waiting times, FCFS order in the waiting lists.
+  Result          : 214 finished, 36 cancelled
+                    Total Simulation Time = 371 | Total Cars = 250
+                    Bay Utilization: MB = 58.9%, WB = 15.7%, EB = 51.1%, DB = 98.4%
+                    Cancellation Rate = 14.4% | Rescheduling Rate = 6.8%
+
+File 6:  input6.txt  ->  output6.txt
+  Size            : 300 cars
+  Bays            : 3 DU, 4 MU, 4 EU, 3 WU, wash capacity 4
+  Probabilities   : Pcancel 15, Presc 20
+  Scenario        : BIG mixed scenario: early, on-time and late cars, noticeable cancel and reschedule probabilities, more bays.
+  Tests           : Everything together (arrivals of all kinds, cancel, reschedule, early boost, late rule, SS/FS, wash capacity 4). THIS IS THE FILE THAT TESTS THE MOST SCENARIOS.
+  Result          : 213 finished, 87 cancelled
+                    Total Simulation Time = 468 | Total Cars = 300
+                    Bay Utilization: MB = 23.7%, WB = 6.6%, EB = 25.0%, DB = 56.5%
+                    Cancellation Rate = 29.0% | Rescheduling Rate = 8.7%
+
+Input file that illustrates the CANCELLATION scenarios most clearly:  input3.txt (output3.txt)
+Input file that tests the MOST scenarios:                            input6.txt (output6.txt)
+
+Scenarios covered by the files: normal flow, early cars, late cars, on-time cars, cancellation of a late car,
+cancellation after diagnosis, early appointment rescheduling, early boost, late cars waiting for 3 on-time cars (max 2 per timestep),
+strict (SS) and flexible (FS) service sequences, wash bays with capacity > 1, light and heavy load.
+
+
+BONUS FEATURES  (folder bonus/, format explained in Input_File_Format.txt)
+======================================================================
+
+bonus/bonus_vip.txt  ->  bonus/bonus_vip_output.txt
+  Size          : 80 cars, 20 of them VIP (levels 1..3)
+  Bays          : 2 DU, 2 MU, 2 EU, 2 WU, wash capacity 2
+  Probabilities : Pcancel 10, Presc 10, dense arrivals
+  Tests         : VIP cars skip ERLY/LATE, never cancel or reschedule, are picked first for diagnosis and service (sorted by level, then earlier arrival).
+  Result        : Total Simulation Time = 129 | Total Cars = 80
+                  VIP cars: 20 | Avg TW (VIP) = 4.5 timesteps | Avg TW (normal cars) = 46.9 timesteps
+                  COMBO cars: 0 (finished 0) | Avg TW (combo) = 0.0 timesteps | Avg combo service = 0.0 timesteps
+                  REMOTE cars: 0 | Avg wait for a rescue bay = 0.0 timesteps | Avg rescue trip = 0.0 timesteps | Rescue Bay Utilization (RB) = 0.0%
+
+bonus/bonus_combo.txt  ->  bonus/bonus_combo_output.txt
+  Size          : 60 cars, 8 of them COMBO (3..6 timesteps)
+  Bays          : 2 DU, 2 MU, 2 EU, 2 WU, wash capacity 2
+  Probabilities : Pcancel 5, Presc 10
+  Tests         : Combo cars wait in the COMBO list until one MB and one EB are free at the same timestep, hold both, then finish (no service list).
+  Result        : Total Simulation Time = 104 | Total Cars = 60
+                  VIP cars: 0 | Avg TW (VIP) = 0.0 timesteps | Avg TW (normal cars) = 25.8 timesteps
+                  COMBO cars: 8 (finished 8) | Avg TW (combo) = 21.9 timesteps | Avg combo service = 4.8 timesteps
+                  REMOTE cars: 0 | Avg wait for a rescue bay = 0.0 timesteps | Avg rescue trip = 0.0 timesteps | Rescue Bay Utilization (RB) = 0.0%
+
+bonus/bonus_rescue.txt  ->  bonus/bonus_rescue_output.txt
+  Size          : 50 cars, 10 of them REMOTE (20..120 km)
+  Bays          : 2 DU, 2 MU, 2 EU, 2 WU, wash capacity 2, RU 2 rescue bays at 10 km per timestep
+  Probabilities : Pcancel 5, Presc 10
+  Tests         : Remote cars wait in RMOT for a free rescue bay, the bay drives to the car and tows it back (2 x ceil(km / speed)), then the car is diagnosed and served normally.
+  Result        : Total Simulation Time = 95 | Total Cars = 50
+                  VIP cars: 0 | Avg TW (VIP) = 0.0 timesteps | Avg TW (normal cars) = 14.9 timesteps
+                  COMBO cars: 0 (finished 0) | Avg TW (combo) = 0.0 timesteps | Avg combo service = 0.0 timesteps
+                  REMOTE cars: 10 | Avg wait for a rescue bay = 11.9 timesteps | Avg rescue trip = 13.8 timesteps | Rescue Bay Utilization (RB) = 72.6%
+
+bonus/bonus_all.txt  ->  bonus/bonus_all_output.txt
+  Size          : 200 cars: 20 VIP, 12 COMBO, 14 REMOTE
+  Bays          : 3 DU, 3 MU, 3 EU, 2 WU, wash capacity 3, RU 3 rescue bays at 8 km per timestep
+  Probabilities : Pcancel 10, Presc 15
+  Tests         : All three bonus features together with normal early / late / on-time cars. THIS IS THE BONUS FILE THAT TESTS THE MOST SCENARIOS.
+  Result        : Total Simulation Time = 231 | Total Cars = 200
+                  VIP cars: 20 | Avg TW (VIP) = 2.7 timesteps | Avg TW (normal cars) = 7.4 timesteps
+                  COMBO cars: 12 (finished 9) | Avg TW (combo) = 7.0 timesteps | Avg combo service = 4.9 timesteps
+                  REMOTE cars: 14 | Avg wait for a rescue bay = 1.5 timesteps | Avg rescue trip = 19.4 timesteps | Rescue Bay Utilization (RB) = 39.2%
+
+In the output file of a bonus run every car line has an extra Type column: N normal, V VIP, C combo, R remote.
