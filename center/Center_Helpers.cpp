@@ -79,6 +79,7 @@ void Center::moveToWaitList(Car* c)
 
 void Center::cancelCar(Car* c, int t)
 {
+    if (c->getStatus() == CNCL || c->getStatus() == FNSH) return;   // NEW: never report a car twice
     c->setStatus(CNCL);
     c->setCurrentBay(nullptr);
     c->setFT(t);                         // finish time = cancel time
@@ -137,8 +138,8 @@ void Center::releaseServiceBay(Bay* b)
 {
     if (!b) return;
     bool wasFull = b->isFull();
-    b->removeCar();
-    if (b->getUnitType() == MU)      { freeMB.enqueue(b); busyMU--; }
+    if (!b->removeCar()) return;     // the bay is already empty: stop, do not count it twice
+    if (b->getUnitType() == MU) { freeMB.enqueue(b); busyMU--; }
     else if (b->getUnitType() == EU) { freeEB.enqueue(b); busyEU--; }
     else if (b->getUnitType() == WU)
     {

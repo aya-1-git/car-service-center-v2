@@ -9,7 +9,7 @@
 //   9. REDY -> free diagnosis bays  10. WAIT lists -> free service bays
 //  11. statistics + printing
 // BONUS: step 2b finishes rescues, step 3b sends free rescue bays to the RMOT cars.
-void Center::runSimulation(bool interactive)
+bool Center::runSimulation(bool interactive)
 {
     const int MAX_STEPS = 1000000;                   // safety guard against an endless loop
 
@@ -53,6 +53,14 @@ void Center::runSimulation(bool interactive)
         }
         currentTimestep++;
     }
+
+    if (!allCarsDone())
+    {
+        std::cout << "Warning: stopped at " << MAX_STEPS
+            << " timesteps and not all cars are done." << std::endl;
+        return false;
+    }
+    return true;
 }
 
 // Asks the user for the mode and the file names, then loads, simulates and writes the output file.
@@ -74,7 +82,11 @@ void Center::runPhase2()
     if (!interactive)
         ui.printMessage("Simulation Starts in Silent mode ...");
 
-    runSimulation(interactive);
+    if (!runSimulation(interactive))
+    {
+        ui.printMessage("Error: the simulation did not finish, so there is no output file.");
+        return;
+    }
 
     if (!writeOutputFile(outName))
     {

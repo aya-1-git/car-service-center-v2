@@ -90,7 +90,7 @@ public:
     // ---------- PHASE 2 ----------
     void runPhase2();                              // Center_P2_Run.cpp: asks mode + file names, loads, simulates, writes
     bool loadInputFile(const char* fileName);      // Center_P2_Load.cpp
-    void runSimulation(bool interactive);          // Center_P2_Run.cpp: the real simulation
+    bool runSimulation(bool interactive);          // Center_P2_Run.cpp: the real simulation
     bool writeOutputFile(const char* fileName);    // Center_P2_Output.cpp: car lines + statistics
 
     void arriveFromIdle(int t);                    // Center_P2_Arrivals.cpp
